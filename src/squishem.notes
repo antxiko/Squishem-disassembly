@@ -1,0 +1,1276 @@
+# Notas de Squish'em. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8004 cabecera "AB" y la direccion de INIT, 9EC2h
+D 0x83F2 0x8406 fila_del_edificio_normal Cuatro rayas de cinco caracteres
+D 0x8406 0x8415 fila_del_tejado
+D 0x8415 0x8429 fila_por_encima_del_tejado
+D 0x8809 0x8812 palancas_a_bits Arriba, derecha, abajo e izquierda
+D 0x8CBA 0x8CC2 vigas_de_un_piso Ocho, cada una por donde se puede trepar
+D 0x8DB5 0x8DBA letrero_de_nivel "Level"
+D 0x8DBA 0x8DCB cifras_de_vidas_y_nivel Del 0 al 16, en decimal
+D 0x8DCB 0x8DD6 letrero_de_fin_de_la_partida "GAME OVER"
+D 0x8DD6 0x8DDF tonos_del_gesto
+D 0x8DDF 0x8DF0 musica_de_empezar_y_de_llegar
+D 0x8DF0 0x8DF4 columnas_de_los_premios
+D 0x8DF4 0x8DFA dibujos_del_maletin_y_del_paracaidas
+D 0x8DFA 0x8E04 colores_del_paracaidas
+D 0x8E04 0x8EC4 dibujos_del_paracaidas
+D 0x8F97 0x8FB7 que_cae_en_cada_nivel Direcciones de su dibujo
+D 0x8FB7 0x8FD7 como_cae_en_cada_nivel Dieciseis veces la misma rutina
+D 0x8FD7 0x9157 dibujos_de_lo_que_cae Ladrillos, y en los niveles altos otras cosas; dos posturas cada uno
+D 0x9157 0x9177 ruido_de_fondo Sube y baja
+D 0x9177 0x9181 como_se_mueven Cinco rutinas
+D 0x9181 0x9191 velocidad_por_nivel Cada cuantos cuadros: de 8 a 2
+D 0x9191 0x9199 colores_del_marco
+D 0x9199 0x91A1 colores_del_marcador
+D 0x91A1 0x91B1 como_se_mueve_cada_uno De 1 a 3
+D 0x91B1 0x91C1 dibujo_de_cada_bicho
+D 0x91C1 0x91C5 dibujo_de_cada_premio
+D 0x91C5 0x91D4 colores_de_los_bichos
+D 0x91D4 0x91DA bit_de_cada_viga
+D 0x91DA 0x91DE tono_de_cada_paso
+D 0x91DE 0x921E sprites_al_empezar
+D 0x921E 0x9262 posturas_del_escalador Diecisiete, con cuatro sprites cada una
+D 0x9262 0x9822 dibujos_de_los_sprites
+D 0x9822 0x982B letrero_del_titulo_en_el_marcador "Squish'em"
+D 0x982B 0x9834 colores_de_los_caracteres
+D 0x9834 0x9A54 dibujos_de_los_caracteres
+D 0x9A54 0x9A72 colores_del_titulo Las cuatro franjas
+D 0x9A72 0x9A96 caracteres_del_logotipo El elefante de Sirius, seis por seis
+D 0x9A96 0x9B10 letreros_del_titulo "ASCII CORPORATION PRESENTS", "SIRIUS' SQUISH'EM", "ALL RIGHTS RESERVED", "1983 SIRIUS", "MSX VERSION BY URIAH BARNETT" y "CREATED BY TONY NGO"
+D 0x9B10 0x9E58 dibujos_del_titulo El logotipo y las letras
+D 0xA109 0xA121 volumen_del_golpe
+D 0xA1F3 0xB400 relleno Casi todo ceros, con restos del Apple II
+D 0xB400 0xB660 resto_del_Apple_II_buffers Lo que habia en la memoria del Apple II: el fichero "HELLO", tres veces
+D 0xB660 0xBCF1 resto_del_Apple_II_nombre "MSX SQUISH", el fichero con el que se hizo este cartucho
+D 0xBCF1 0xC000 resto_del_Apple_II_DOS Un trozo del sistema DOS 3.3, en codigo del 6502
+B 0x8004 ===== ARRIBA DEL TODO =====
+L 0x8004 ha_llegado Ha cogido el maletin: suena la musica y baja en paracaidas
+C 0x8004 a la interrupcion
+C 0x8007 la de empezar, o la de llegar
+C 0x800A los que se hayan pedido
+C 0x800D lo que queda de la musica de llegar o de empezar
+C 0x8010 ¿suena la musica?
+C 0x8011 hasta que acabe la musica
+C 0x8013 Los tres sonidos a cero
+C 0x8016 los que se hayan pedido
+C 0x8019 a la interrupcion
+C 0x801C ningun bicho
+C 0x801F y que no se vean
+C 0x8022 los 23
+C 0x8025 los dibujos del paracaidas
+C 0x802B la linea del ladrillo que cae; E0h, no hay
+C 0x802E ningun ladrillo
+C 0x8034 que gesto hace si esta quieto
+C 0x8037 de pie
+C 0x8039 que postura tiene
+C 0x803C piernas encogidas
+C 0x803E las piernas: 0, abajo; 4, encogidas
+C 0x8041 el maletin y el paracaidas
+C 0x8044 los sprites de los seis bichos, o del paracaidas
+C 0x8047 Uno de cada cuatro bytes
+C 0x804A sus colores
+C 0x804D los sprites de los seis bichos, o del paracaidas
+C 0x8050 Uno de cada cuatro bytes
+C 0x8053 la linea del escalador
+C 0x8056 la linea del escalador
+C 0x8057 16 puntos mas arriba
+C 0x8059 la linea del escalador
+C 0x805C para montar algo
+C 0x805F la columna del escalador
+C 0x8062 medio paracaidas a cada lado
+L 0x8068 otra_pareja
+C 0x8068 para montar algo
+C 0x806E para montar algo
+C 0x8071 los sprites de los seis bichos, o del paracaidas
+C 0x8074 Uno de cada cuatro bytes
+C 0x8077 la linea del escalador
+C 0x807A y 32 por encima de el
+C 0x807C la linea del paracaidas
+C 0x807F Seis sprites
+C 0x8082 sus cuatro dibujos
+L 0x8085 sube_un_poco Salta del tejado
+C 0x8085 a la interrupcion
+C 0x8088 los 23
+C 0x808E Cuatro sprites, uno por color
+C 0x8091 Seis sprites
+C 0x8094 sus cuatro dibujos
+C 0x8097 los que se hayan pedido
+C 0x809A Salta del tejado
+L 0x809D baja_en_paracaidas
+C 0x809D a la interrupcion
+C 0x80A0 los 23
+C 0x80A6 Cuatro sprites, uno por color
+C 0x80A9 sus cuatro dibujos
+C 0x80AC Seis sprites
+C 0x80AF los que se hayan pedido
+L 0x80B5 coloca_el_paracaidas Seis sprites
+C 0x80B5 la linea del paracaidas
+C 0x80B8 los sprites de los seis bichos, o del paracaidas
+C 0x80C2 los de abajo, una linea mas
+L 0x80D2 espera_un_cuadro
+C 0x80D2 cuadros que han pasado
+L 0x80D5 espera
+C 0x80D5 cuadros que han pasado
+C 0x80D9 cuadros que han pasado
+L 0x80DC pon_los_seis Uno de cada cuatro bytes
+L 0x80DE otro_de_los_seis
+C 0x80DE un dato
+C 0x80DF en el mismo sitio de cada sprite
+L 0x80E8 un_punto_hacia_abajo
+C 0x80E8 la linea del escalador
+C 0x80EB la linea del escalador
+C 0x80EC en el suelo?
+C 0x80F0 la linea del escalador
+C 0x80F1 la linea del escalador
+C 0x80F2 al principio, mas deprisa
+C 0x80F8 la linea del paracaidas
+C 0x80FB la linea del paracaidas
+L 0x80FD mira_si_se_abre
+C 0x80FF ya se ve
+C 0x8102 los sprites de los seis bichos, o del paracaidas
+C 0x8105 Uno de cada cuatro bytes
+C 0x8108 el azar
+C 0x810B de un color al azar
+C 0x8110 colores de los bichos
+C 0x8115 los sprites de los seis bichos, o del paracaidas
+C 0x811F su volumen
+C 0x8122 un ruidito
+C 0x8124 estira las piernas
+C 0x8125 las piernas: 0, abajo; 4, encogidas
+C 0x8129 que postura tiene
+L 0x812C mira_si_ha_caido_la_tela
+C 0x812C la linea del paracaidas
+C 0x812F la linea del paracaidas
+C 0x8135 Los tres sonidos a cero
+C 0x8138 los que se hayan pedido
+C 0x813B los seis
+C 0x813E las letras, en su sitio
+C 0x8145 80h, ya esta puesto lo que cae
+C 0x8148 en que piso del grupo va
+C 0x814B el edificio siguiente, desde el piso 5
+C 0x814D el piso que asoma por arriba
+C 0x8150 el nivel, de 0 a 15
+C 0x8153 el nivel, de 0 a 15
+C 0x8154 el ultimo nivel es el 15
+C 0x8158 el nivel, de 0 a 15
+L 0x8159 espera_medio_segundo
+L 0x815C gasta_tiempo
+L 0x8164 sigue_bajando
+C 0x8166 el tono de la voz A, entre dieciseis
+C 0x816B cuanto mas abajo, mas grave
+C 0x816C entre 4
+C 0x8170 el tono de la voz A, entre dieciseis
+L 0x8175 un_punto_hacia_arriba
+C 0x8175 la linea del escalador
+C 0x8178 la linea del escalador
+C 0x8179 ya ha saltado bastante
+C 0x817D no vuelve: a bajar
+L 0x8181 sigue_subiendo
+C 0x8182 la linea del paracaidas
+C 0x8185 la linea del paracaidas
+C 0x8186 la linea del paracaidas
+C 0x8187 entre 4
+C 0x818B el tono de la voz A, entre dieciseis
+C 0x818E el tono de la voz A, entre dieciseis
+B 0x8193 ===== PREPARATIVOS =====
+L 0x8193 copia_a_la_VRAM De HL a DE, BC bytes, sin usar la BIOS
+C 0x8197 el bit de escribir
+C 0x819B el puerto de ordenes del chip de video
+C 0x81A0 parte baja
+C 0x81A3 y alta
+C 0x81A7 el puerto de datos del chip de video
+L 0x81AC otro_byte
+C 0x81AC de la memoria a la pantalla
+C 0x81AE le da tiempo al chip
+L 0x81B7 ya_esta_copiado
+L 0x81B8 prepara_todo
+C 0x81B9 un JP en el gancho
+C 0x81BB el gancho de la interrupcion
+C 0x81BE la interrupcion
+C 0x81C8 pantalla apagada
+C 0x81CE letras de 32 por linea
+C 0x81DB solo tonos
+C 0x81DE que voces suenan, y cual lleva ruido
+C 0x81E3 el mapa, 72 por 78
+C 0x81EE 1024 bytes
+C 0x81F0 los tres volumenes
+L 0x81F2 calla_otra_voz
+C 0x8209 para mover los bichos
+C 0x820B lo que falta para mover los bichos
+C 0x820E el azar empieza donde le pille
+C 0x8212 el azar
+C 0x8215 empieza por el piso 5
+C 0x8217 el piso que asoma por arriba
+C 0x821A tres vidas
+C 0x821C las vidas
+C 0x821F que puertos usa el chip de video de este ordenador
+C 0x822C el de las ordenes es el siguiente
+L 0x822D apunta_los_puertos
+C 0x822D el puerto de datos del chip de video
+C 0x8231 el puerto de ordenes del chip de video
+C 0x8234 Sin bichos, y el escalador en medio
+C 0x8240 En tres tablas: una postura, la otra y la del paracaidas
+C 0x8247 lo que ha subido del piso, de 0 a 31 puntos
+C 0x824A que trozos del edificio estan ya pintados
+C 0x824D empieza en la demostracion
+C 0x824E cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+C 0x8251 Una fila nueva cada ocho puntos
+C 0x8254 Cambia de juego de letras: cada uno esta dibujado un punto mas abajo
+C 0x8257 pueden haber cambiado
+C 0x825A cuadros que han pasado
+C 0x825D cuadros que han pasado
+C 0x825F pantalla encendida
+L 0x8268 por_dieciseis
+L 0x826D otra_vez_por_dos
+L 0x8274 empieza_el_edificio Sin bichos, y el escalador en medio
+C 0x8274 seis pisos
+C 0x8276 por donde se puede trepar en cada piso
+L 0x8279 otro_piso
+C 0x8279 las cinco vigas enteras
+C 0x827E Los tres sonidos a cero
+C 0x8281 los seis
+C 0x8284 ningun ladrillo
+C 0x8286 la linea del ladrillo que cae; E0h, no hay
+C 0x828B su columna
+C 0x828E linea 110
+C 0x8290 la linea del escalador
+C 0x8293 en medio
+C 0x8295 la columna del escalador
+C 0x8298 de pie
+C 0x829A que postura tiene
+C 0x829D el piso que asoma por arriba
+C 0x82A0 el piso que asoma por arriba
+C 0x82A1 por encima del tejado no se empieza
+C 0x82A6 el piso que asoma por arriba
+L 0x82A8 silencio Los tres sonidos a cero
+C 0x82AB el tono de la voz A, entre dieciseis
+C 0x82AE el tono de la voz B, entre dieciseis
+C 0x82B1 el periodo del ruido
+L 0x82B5 mira_la_pausa ESC
+C 0x82B5 80h, en pausa
+C 0x82B8 en pausa?
+C 0x82BB 80h, ya ha soltado la pausa
+C 0x82BE 80h, ya ha soltado la pausa
+C 0x82C2 los mandos: la tecla y el boton
+C 0x82C7 ESC?
+C 0x82CB ya la ha soltado
+L 0x82CF sigue_en_pausa
+C 0x82CF los mandos: la tecla y el boton
+C 0x82D6 no la pulsa
+C 0x82D9 80h, en pausa
+C 0x82DC cuadros sin hacer nada, entre 256; negativo, pantalla apagada
+C 0x82E1 pantalla encendida
+L 0x82E8 no_hagas_nada
+C 0x82E8 no vuelve al juego
+C 0x82E9 y acaba la vuelta
+L 0x82EC no_estaba_en_pausa
+C 0x82EC 80h, ya ha soltado la pausa
+C 0x82EF 80h, ya ha soltado la pausa
+C 0x82F3 los mandos: la tecla y el boton
+L 0x82FE acaba_de_pulsarla
+C 0x82FE los mandos: la tecla y el boton
+C 0x8308 80h, en pausa
+C 0x830B 80h, en pausa
+B 0x830E ===== LA DEMOSTRACION Y EL FINAL =====
+L 0x830E no_se_esta_jugando
+C 0x8313 el muro numero 1
+C 0x8319 lo que queda de la musiquilla de una vida o del final
+C 0x831C lo que queda de la musica de llegar o de empezar
+C 0x8322 todo a cero
+C 0x8324 115 bytes
+C 0x8326 las vidas
+C 0x8329 las vidas
+C 0x832B el azar
+C 0x832E un nivel al azar
+C 0x8330 el nivel, de 0 a 15
+C 0x8333 el muro numero 5
+C 0x8335 el piso que asoma por arriba
+C 0x8338 el muro numero 8
+C 0x833A lo que falta para mover los bichos
+C 0x833D Sin bichos, y el escalador en medio
+C 0x8340 pantalla encendida
+C 0x8346 Los tres sonidos a cero
+C 0x8349 y acaba la vuelta
+L 0x834C mueve_la_demostracion
+C 0x834C los mandos: direcciones y boton
+C 0x834F siempre hacia arriba
+C 0x8352 cuenta cuadros
+C 0x8355 cada 64 cuadros, otra cosa
+C 0x8359 el azar
+C 0x8362 colores de los bichos
+C 0x836C el fondo, dos mas que la letra
+C 0x836E los bits altos, abajo
+C 0x8377 los colores, desde el caracter 00h
+L 0x8380 sin_boton_ni_teclas
+C 0x8382 el muro numero 240
+C 0x8386 choques y movimientos
+C 0x8389 los seis
+C 0x838C por la direccion de C174
+C 0x838F Los tres sonidos a cero
+C 0x8392 y acaba la vuelta
+B 0x8395 ===== EL EDIFICIO SUBE =====
+L 0x8395 pinta_lo_que_asoma Una fila nueva cada ocho puntos
+C 0x8395 que trozos del edificio estan ya pintados
+C 0x8398 que trozos del edificio estan ya pintados
+C 0x839C que trozos del edificio estan ya pintados
+C 0x839E la fila entera
+C 0x83A0 que fila del edificio se pinta
+C 0x83A3 el muro numero 4
+C 0x83A5 que raya de la fila
+C 0x83A8 el piso que asoma por arriba
+C 0x83AC para apuntar
+L 0x83B1 a_los_ocho_puntos
+C 0x83B1 lo que ha subido del piso, de 0 a 31 puntos
+C 0x83BD el muro numero 6
+C 0x83BF que fila del edificio se pinta
+C 0x83C2 el muro numero 1
+C 0x83C4 que raya de la fila
+L 0x83C9 a_los_dieciseis
+C 0x83D2 el muro numero 6
+C 0x83D4 que fila del edificio se pinta
+C 0x83D7 el muro numero 2
+C 0x83D9 que raya de la fila
+L 0x83DE a_los_veinticuatro
+C 0x83E6 el muro numero 6
+C 0x83E8 que fila del edificio se pinta
+C 0x83EB el muro numero 3
+C 0x83ED que raya de la fila
+L 0x8429 apunta_el_piso
+C 0x8429 el piso que asoma por arriba
+C 0x842C para apuntar
+L 0x842F pinta_filas
+C 0x842F que vigas hay
+C 0x8435 que fila del edificio se pinta
+C 0x8438 que fila del edificio se pinta
+C 0x8439 la siguiente
+C 0x843B quinta linea de la pantalla
+L 0x843E otra_fila
+C 0x843F que raya de la fila
+C 0x8442 que raya de la fila
+C 0x8448 para apuntar
+C 0x844B para apuntar
+C 0x844C que raya de la fila
+C 0x844F cuatro rayas por piso
+L 0x8451 que_clase_de_piso
+C 0x8451 que raya de la fila
+C 0x8452 su ultimo byte: como va
+C 0x8455 para apuntar
+C 0x8458 el 54 es el tejado
+C 0x845E fila del tejado
+L 0x8464 es_el_tejado
+C 0x8464 fila por encima del tejado
+L 0x846A es_un_piso
+C 0x846A fila del edificio normal
+L 0x8470 busca_la_raya
+C 0x8470 la siguiente
+L 0x8472 otra_raya
+C 0x8474 para montar algo
+C 0x847D la pared
+C 0x8480 para montar algo
+C 0x8481 su borde
+C 0x8488 cinco vigas
+L 0x848D otra_viga
+C 0x8490 hay viga?
+C 0x8494 no: hueco
+L 0x8497 pon_la_viga
+C 0x84AB 25 caracteres
+C 0x84AE para montar algo
+C 0x84B1 De HL a DE, BC bytes, sin usar la BIOS
+C 0x84B4 que raya de la fila
+C 0x84B7 que raya de la fila
+C 0x84B9 la linea de abajo
+C 0x84C0 la ultima
+L 0x84C9 sube_el_edificio Cambia de juego de letras: cada uno esta dibujado un punto mas abajo
+C 0x84C9 lo que ha subido del piso, de 0 a 31 puntos
+C 0x84CC ¿justo en una casilla?
+C 0x84CF registro 4: donde estan los dibujos
+L 0x84D5 prepara_los_ocho_juegos
+C 0x84D8 para apuntar
+C 0x84DF para apuntar
+C 0x84E2 ocho
+L 0x84E4 otro_juego
+C 0x84E4 dibujos de los caracteres
+C 0x84EA De HL a DE, BC bytes, sin usar la BIOS
+C 0x84F0 256 bytes menos
+C 0x84FB De HL a DE, BC bytes, sin usar la BIOS
+C 0x84FF un byte mas: un punto mas abajo
+C 0x8500 para apuntar
+C 0x8503 el siguiente, 2.048 mas alla
+C 0x8505 para apuntar
+C 0x8506 para apuntar
+C 0x8507 para apuntar
+C 0x850B para apuntar
+C 0x850E para apuntar
+L 0x8512 registros_del_video
+C 0x8512 registro 0 del chip de video
+C 0x8518 la pantalla, en 0400
+C 0x851E los colores, en 0C00
+C 0x8524 los dibujos, en 0000
+C 0x852A los sprites, en 1400
+C 0x8530 y sus dibujos, en 2800
+C 0x8536 registro 7 del chip de video
+C 0x853C pantalla apagada
+L 0x8543 manda_los_colores
+C 0x8543 cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+C 0x8548 Con la partida acabada, el resto parpadea
+C 0x854A los colores del marcador y del edificio
+C 0x8550 los colores, desde el caracter 00h
+L 0x8555 solo_los_del_edificio Con la partida acabada, el resto parpadea
+C 0x8555 los colores del marcador y del edificio
+C 0x855B los colores, desde el caracter 20h
+L 0x855E solo_los_del_edificio_p1
+C 0x855E De HL a DE, BC bytes, sin usar la BIOS
+L 0x8561 colores_de_serie
+C 0x8561 colores de los caracteres
+C 0x8564 los colores del marcador y del edificio
+C 0x856A 10 bytes
+L 0x856D rellena_la_linea
+L 0x8573 escribe_el_marcador
+C 0x8573 cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+C 0x8576 ¿jugando?
+C 0x8579 para montar algo
+C 0x857C los puntos, en decimal: los dos primeros
+L 0x8582 otras_dos_cifras
+C 0x858F para montar algo
+C 0x8592 en la pantalla: linea 1, columna 23
+C 0x8598 De HL a DE, BC bytes, sin usar la BIOS
+L 0x859B vidas_y_nivel
+C 0x859E cifras de vidas y nivel
+C 0x85A1 las vidas
+C 0x85A8 no caben mas
+L 0x85AF el_nivel
+C 0x85B5 el nivel, de 0 a 15
+L 0x85B8 escribe_dos_cifras
+C 0x85BD para apuntar
+C 0x85C0 para apuntar
+C 0x85C1 para montar algo
+C 0x85CC para montar algo
+C 0x85D2 De HL a DE, BC bytes, sin usar la BIOS
+L 0x85D5 pinta_la_pantalla_vacia
+C 0x85D5 en la pantalla: linea 0, columna 0
+C 0x85E0 en la pantalla: linea 0, columna 3
+C 0x85E5 27 caracteres
+C 0x85E8 en la pantalla: linea 2, columna 3
+C 0x85ED 27 caracteres
+C 0x85F0 en la pantalla: linea 1, columna 3
+C 0x85F5 27 caracteres
+C 0x85F8 en la pantalla: linea 23, columna 3
+C 0x85FD 27 caracteres
+C 0x8600 letrero del titulo en el marcador
+C 0x8603 en la pantalla: linea 1, columna 4
+C 0x8609 De HL a DE, BC bytes, sin usar la BIOS
+C 0x860C letrero de nivel
+C 0x860F en la pantalla: linea 23, columna 21
+C 0x8615 De HL a DE, BC bytes, sin usar la BIOS
+C 0x8618 en la pantalla: linea 23, columna 7
+C 0x8626 los puntos, en decimal: los dos primeros
+L 0x8629 puntos_a_cero
+C 0x8629 los puntos, en decimal: los dos primeros
+C 0x862D puntos, vidas y nivel
+L 0x8631 cuenta_cuadros
+C 0x8631 cuenta cuadros
+C 0x8634 cuenta cuadros
+C 0x8635 Cambia de tabla de dibujos: los sprites, de golpe, en su otra postura
+C 0x8637 cuadros sin hacer nada, entre 256; negativo, pantalla apagada
+C 0x863E Cambia de tabla de dibujos: los sprites, de golpe, en su otra postura
+C 0x8641 lleva demasiado: se apaga
+L 0x8645 mueve_las_piernas_de_todos Cambia de tabla de dibujos: los sprites, de golpe, en su otra postura
+C 0x8648 entre 8
+C 0x864E registro 6: los dibujos de los sprites
+L 0x8653 sprites_de_serie
+C 0x8653 sprites al empezar
+C 0x8656 los sprites
+C 0x865C 64 bytes
+C 0x8660 D0h: detras no hay mas sprites
+L 0x8664 manda_los_sprites
+C 0x8664 los sprites
+C 0x8667 donde mira los sprites el chip de video
+C 0x866D De HL a DE, BC bytes, sin usar la BIOS
+L 0x8670 carga_los_dibujos_de_los_sprites En tres tablas: una postura, la otra y la del paracaidas
+C 0x8670 dibujos de los sprites
+C 0x8673 el dibujo 72 de los sprites, en la tabla de 1800h
+C 0x8679 De HL a DE, BC bytes, sin usar la BIOS
+C 0x867C dibujos del paracaidas
+C 0x867F el dibujo 176 de los sprites, en la tabla de 1800h
+C 0x8685 De HL a DE, BC bytes, sin usar la BIOS
+C 0x8688 dibujos de los sprites
+C 0x868B el dibujo 72 de los sprites, en la tabla de 2000h
+C 0x8691 De HL a DE, BC bytes, sin usar la BIOS
+C 0x8694 dibujos de los sprites
+C 0x8697 el dibujo 72 de los sprites, en la tabla de 2800h
+C 0x869D De HL a DE, BC bytes, sin usar la BIOS
+C 0x86A6 para apuntar
+L 0x86AA otro_sprite_y_su_espejo
+C 0x86AF para montar algo
+C 0x86B3 como en un espejo
+C 0x86B7 como en un espejo
+C 0x86BF para montar algo
+C 0x86C2 para apuntar
+C 0x86C6 32 bytes
+C 0x86C9 De HL a DE, BC bytes, sin usar la BIOS
+C 0x86CC para apuntar
+C 0x86CF un renglon de la pantalla
+C 0x86D3 para apuntar
+C 0x86D8 letrero del titulo en el marcador
+C 0x86DB sin acarreo, para restar
+L 0x86E2 dale_la_vuelta
+L 0x86E4 otra_linea
+L 0x86E7 otro_punto
+C 0x86E7 por 2
+C 0x86E9 entre 2
+B 0x86F6 ===== LOS SPRITES =====
+L 0x86F6 quita_los_bichos
+C 0x86F6 la linea de cada bicho
+C 0x86FA uno en cada piso
+L 0x86FE quita_otro
+C 0x86FE fuera de la pantalla
+C 0x8705 y quieto
+L 0x8710 coloca_los_bichos
+C 0x8710 los sprites de los seis bichos, o del paracaidas
+C 0x8715 la linea de cada bicho
+L 0x8719 otro_bicho
+C 0x8719 linea
+C 0x871C los sprites de los seis bichos, o del paracaidas
+C 0x871E columna
+C 0x8723 dibujo
+C 0x8728 color
+L 0x8732 coloca_al_escalador Cuatro sprites, uno por color
+C 0x8732 la linea del escalador
+C 0x8735 la linea del de la cabeza
+C 0x8739 la linea del tronco
+C 0x873C los pantalones, 16 puntos mas abajo
+C 0x873E la linea del pantalon
+C 0x8742 la linea de los pies
+C 0x8745 la columna del escalador
+C 0x8748 su columna
+C 0x874B su columna
+C 0x874E su columna
+C 0x8751 su columna
+L 0x8755 pon_la_postura
+C 0x8755 que postura tiene
+C 0x8758 las piernas: 0, abajo; 4, encogidas
+C 0x875B las piernas: 0, abajo; 4, encogidas
+C 0x875D cuadros quieto
+C 0x8760 de pie, sin moverse
+C 0x8764 cuadros quieto
+C 0x8765 cuadros quieto
+C 0x8766 cada 128 cuadros hace un gesto
+C 0x876A lo que queda del ruido del gesto
+C 0x876D y suena
+C 0x876F el azar
+C 0x8776 que gesto hace si esta quieto
+L 0x877D el_mismo_gesto
+C 0x877D que gesto hace si esta quieto
+L 0x8784 se_mueve
+C 0x8787 que gesto hace si esta quieto
+L 0x878A sus_cuatro_dibujos
+C 0x878A posturas del escalador
+C 0x8791 su dibujo
+C 0x8794 17 posturas
+C 0x8798 su dibujo
+C 0x879D su dibujo
+C 0x87A2 su dibujo
+B 0x87A6 ===== LOS MANDOS =====
+L 0x87A6 lee_los_mandos
+C 0x87A6 los mandos: direcciones y boton
+C 0x87AE el boton 1
+C 0x87B1 el boton de la palanca 1
+C 0x87CB INTRO
+C 0x87D1 SELECT
+C 0x87D7 ESC
+L 0x87DB ninguna_tecla
+L 0x87DD apunta_la_tecla
+C 0x87F0 palancas a bits
+L 0x8812 que_le_pasa_al_escalador
+C 0x8812 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8815 ya esta cayendo
+L 0x881C acaba_de_bajar_las_piernas
+C 0x881C negativo: acaba de bajar las piernas, y aplasta
+C 0x881F negativo: acaba de bajar las piernas, y aplasta
+L 0x8825 le_ha_dado_el_ladrillo
+C 0x8825 el estado del chip de video
+C 0x8828 el chip dice si dos sprites se tocan
+C 0x882D la linea del ladrillo que cae; E0h, no hay
+C 0x8838 su columna
+C 0x883B la columna del escalador
+C 0x8840 su columna
+C 0x8845 su columna
+C 0x884A lo que queda de apartarse el ladrillo
+L 0x8850 le_ha_tocado_un_bicho
+C 0x8850 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8853 con las piernas encogidas, no
+C 0x8858 lo que ha subido del piso, de 0 a 31 puntos
+C 0x885B ¿esta a mitad de un piso?
+C 0x8861 con acarreo, no lo toca
+L 0x8866 mira_el_de_abajo
+C 0x8869 con acarreo, no lo toca
+L 0x886F le_ha_tocado
+C 0x886F como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8873 como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8876 un premio
+C 0x887A el piso que asoma por arriba
+C 0x887D en el tejado, el maletin
+C 0x8881 la musica de llegar
+C 0x8883 lo que queda de la musica de llegar o de empezar
+C 0x8886 los puntos: los de en medio
+C 0x8889 los puntos: los de en medio
+C 0x888A mil puntos
+C 0x888C en decimal
+C 0x888D los puntos: los de en medio
+C 0x8892 en decimal
+C 0x8895 Ha cogido el maletin: suena la musica y baja en paracaidas
+L 0x8898 es_una_vida
+C 0x8898 la columna de cada bicho
+C 0x889E la quita de la pantalla
+C 0x88A0 el color de cada bicho
+C 0x88A4 el color de cada bicho
+C 0x88A7 lo que queda de la musiquilla de una vida o del final
+C 0x88AA las vidas
+C 0x88AD las vidas
+C 0x88B1 una vida mas
+L 0x88B2 vuelve_al_principio
+C 0x88B3 y acaba la vuelta
+L 0x88B6 es_un_bicho
+C 0x88B6 como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x88BA ha revivido: a ese no se le aplasta
+C 0x88BE ya esta aplastado
+C 0x88C3 negativo: acaba de bajar las piernas, y aplasta
+C 0x88C6 no acaba de bajar las piernas: lo matan
+C 0x88CA aplastado
+C 0x88CC el dibujo de cada bicho
+C 0x88D0 el dibujo de cada bicho
+C 0x88D1 su dibujo de tortilla
+C 0x88D3 el dibujo de cada bicho
+C 0x88D5 negativo: acaba de bajar las piernas, y aplasta
+C 0x88D8 hacia donde va, o el dibujo que tenia
+C 0x88DC hacia donde va, o el dibujo que tenia
+C 0x88DF lo que queda del ruido de aplastar
+C 0x88E4 hacia donde va el tono de aplastar
+C 0x88E7 el nivel, de 0 a 15
+C 0x88ED velocidad por nivel
+C 0x88F2 cuanto tarda en revivir
+C 0x88F4 lo que le falta
+C 0x88F8 lo que le falta
+C 0x88F9 los puntos: los de en medio
+C 0x88FC los puntos: los de en medio
+C 0x88FD cien puntos
+C 0x88FF en decimal
+C 0x8900 los puntos: los de en medio
+C 0x8905 en decimal
+L 0x8909 a_caer
+C 0x890B que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8910 que postura tiene
+C 0x8915 cuenta cuadros
+C 0x8919 lo que falta para saber si le queda otra vida
+C 0x891C las piernas: 0, abajo; 4, encogidas
+L 0x8920 esta_a_su_altura
+C 0x8920 la linea de cada bicho
+C 0x8924 la linea de cada bicho
+C 0x8925 su linea
+C 0x8928 la columna de cada bicho
+C 0x892C la columna del escalador
+C 0x892F 14 puntos a cada lado
+C 0x8931 la columna de cada bicho
+L 0x8936 por_el_otro_lado
+B 0x893A ===== LO QUE HACE EL ESCALADOR =====
+L 0x893A que_esta_haciendo
+C 0x893A que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x893D trepando
+L 0x8944 mira_la_derecha
+L 0x894B mira_la_izquierda
+L 0x8952 mira_las_piernas
+L 0x8959 mira_el_boton
+C 0x8959 80h, el boton estaba apretado
+C 0x895C los mandos: la tecla y el boton
+C 0x895F los mandos: direcciones y boton
+C 0x8966 80h, el boton estaba apretado
+L 0x8972 estaba_suelto
+C 0x8979 ha pasado por encima de alguien
+C 0x897C cuadros sin hacer nada, entre 256; negativo, pantalla apagada
+C 0x897F que gesto hace si esta quieto
+C 0x8982 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8985 encoge las piernas
+C 0x8987 31 cuadros, como mucho
+C 0x8989 lo que queda de tener las piernas encogidas
+C 0x898E las piernas: 0, abajo; 4, encogidas
+L 0x8991 sigue_con_ellas
+L 0x8996 otro_cuadro_con_ellas
+C 0x8996 lo que queda de tener las piernas encogidas
+C 0x8999 lo que queda de tener las piernas encogidas
+L 0x899D baja_las_piernas
+C 0x899D que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x89A0 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x89A3 las piernas: 0, abajo; 4, encogidas
+C 0x89A6 seis cuadros para aplastar
+C 0x89A8 negativo: acaba de bajar las piernas, y aplasta
+C 0x89AB ha pasado por encima de alguien
+C 0x89B0 los puntos: los de en medio
+C 0x89B3 los puntos: los de en medio
+C 0x89B4 200 puntos por dejar pasar a uno por debajo
+C 0x89B6 en decimal
+C 0x89B7 los puntos: los de en medio
+C 0x89BC en decimal
+L 0x89BF mira_las_direcciones
+C 0x89BF los mandos: direcciones y boton
+C 0x89C2 derecha o izquierda
+L 0x89C9 mira_la_otra
+L 0x89D0 mira_arriba
+L 0x89D6 cayendo
+C 0x89D6 lo que falta para saber si le queda otra vida
+C 0x89D9 lo que falta para saber si le queda otra vida
+C 0x89DD una vida menos
+C 0x89E0 las vidas
+C 0x89E3 las vidas
+C 0x89E7 cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+C 0x89F0 lo que queda de la musiquilla de una vida o del final
+C 0x89F3 "GAME OVER"
+L 0x89F6 a_la_demostracion
+C 0x89F8 cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+C 0x89FB y acaba la vuelta
+L 0x89FE otra_vida
+C 0x8A00 lo que queda de la musica de llegar o de empezar
+L 0x8A06 cae_un_punto
+C 0x8A06 la linea del escalador
+C 0x8A09 la linea del escalador
+C 0x8A0A la linea del escalador
+C 0x8A0B ya esta abajo
+C 0x8A11 lo que falta para saber si le queda otra vida
+L 0x8A14 patalea
+C 0x8A14 cuenta cuadros
+C 0x8A17 cuenta cuadros
+C 0x8A1A entre 4
+C 0x8A1E que postura tiene
+C 0x8A24 el tono de la voz A, entre dieciseis
+C 0x8A27 el tono de la voz A, entre dieciseis
+L 0x8A2C hacia_la_izquierda
+C 0x8A2C la columna del escalador
+C 0x8A2F a que columna va
+C 0x8A32 la columna del escalador
+L 0x8A38 un_punto_a_la_izquierda
+L 0x8A3B empieza_a_la_izquierda
+C 0x8A3C cuadros sin hacer nada, entre 256; negativo, pantalla apagada
+C 0x8A3F la columna del escalador
+C 0x8A42 en la pared
+C 0x8A45 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8A48 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8A4C que postura tiene
+L 0x8A4F otro_paso
+C 0x8A4F que postura tiene
+C 0x8A52 que postura tiene
+C 0x8A56 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8A59 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8A5D que postura tiene
+L 0x8A62 un_trozo_mas
+C 0x8A62 la columna del escalador
+C 0x8A67 a que columna va
+L 0x8A6A suena_el_paso
+C 0x8A6A tono de cada paso
+C 0x8A6D que postura tiene
+C 0x8A75 el tono de la voz A, entre dieciseis
+C 0x8A78 el tono de la voz A, entre dieciseis
+L 0x8A7C y_las_piernas
+C 0x8A7C que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8A83 80h, el boton estaba apretado
+C 0x8A86 los mandos: la tecla y el boton
+C 0x8A89 los mandos: direcciones y boton
+C 0x8A90 80h, el boton estaba apretado
+L 0x8A9A acaba_de_pulsar
+C 0x8AA0 ha pasado por encima de alguien
+C 0x8AA3 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8AA6 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8AAA lo que queda de tener las piernas encogidas
+C 0x8AAF las piernas: 0, abajo; 4, encogidas
+L 0x8AB3 un_cuadro_mas
+C 0x8AB3 lo que queda de tener las piernas encogidas
+C 0x8AB6 lo que queda de tener las piernas encogidas
+L 0x8ABA ruido_de_las_piernas
+C 0x8ABA lo que queda de tener las piernas encogidas
+C 0x8ABF entre 2
+C 0x8AC1 el tono de la voz A, entre dieciseis
+C 0x8AC4 el tono de la voz A, entre dieciseis
+C 0x8AC8 la columna del escalador
+C 0x8ACB la columna de cada bicho
+C 0x8ACE justo encima de un bicho
+C 0x8AD0 ha pasado por encima de alguien
+C 0x8AD3 ha pasado por encima de alguien
+L 0x8AD5 hacia_la_derecha
+C 0x8AD5 la columna del escalador
+C 0x8AD8 a que columna va
+C 0x8ADB la columna del escalador
+L 0x8AE0 un_punto_a_la_derecha
+C 0x8AE0 la columna del escalador
+L 0x8AE3 empieza_a_la_derecha
+C 0x8AE4 cuadros sin hacer nada, entre 256; negativo, pantalla apagada
+C 0x8AE7 la columna del escalador
+C 0x8AEA en la otra pared
+C 0x8AED que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8AF0 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8AF4 que postura tiene
+L 0x8AF7 otro_paso_2
+C 0x8AF7 que postura tiene
+C 0x8AFA que postura tiene
+C 0x8AFE que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8B01 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8B05 que postura tiene
+L 0x8B0B un_trozo_mas_2
+C 0x8B0B la columna del escalador
+C 0x8B10 a que columna va
+L 0x8B16 baja_todo_un_punto Los bichos y el ladrillo: el que sube es el edificio
+C 0x8B16 la linea de cada bicho
+L 0x8B1B baja_otro
+C 0x8B1B la linea de cada bicho
+C 0x8B1F la linea del ladrillo que cae; E0h, no hay
+C 0x8B22 la linea del ladrillo que cae; E0h, no hay
+C 0x8B26 la linea del ladrillo que cae; E0h, no hay
+L 0x8B28 trepa
+C 0x8B29 cuadros sin hacer nada, entre 256; negativo, pantalla apagada
+C 0x8B2C que gesto hace si esta quieto
+C 0x8B2F la columna del escalador
+C 0x8B32 en que viga esta: una cada 32 puntos
+C 0x8B34 entre 32
+C 0x8B39 bit de cada viga
+C 0x8B40 por donde se puede trepar en cada piso
+C 0x8B43 hay viga en este piso?
+C 0x8B47 que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8B4A lo que queda de tener las piernas encogidas
+C 0x8B4D las piernas: 0, abajo; 4, encogidas
+C 0x8B50 las piernas: 0, abajo; 4, encogidas
+C 0x8B57 negativo: acaba de bajar las piernas, y aplasta
+L 0x8B5A empieza_a_trepar
+C 0x8B5E que postura tiene
+L 0x8B61 sube_un_punto
+C 0x8B61 Los bichos y el ladrillo: el que sube es el edificio
+C 0x8B64 lo que ha subido del piso, de 0 a 31 puntos
+C 0x8B67 lo que ha subido del piso, de 0 a 31 puntos
+C 0x8B68 lo que ha subido del piso, de 0 a 31 puntos
+C 0x8B6F que postura tiene
+L 0x8B74 con_ese_ruido
+C 0x8B74 el tono de la voz A, entre dieciseis
+C 0x8B77 el tono de la voz A, entre dieciseis
+L 0x8B7C a_los_dieciseis_2
+C 0x8B82 que postura tiene
+C 0x8B87 el ruido de trepar
+L 0x8B8A a_los_veinticuatro_2
+C 0x8B90 que postura tiene
+C 0x8B95 el ruido de trepar
+L 0x8B98 piso_nuevo
+C 0x8B98 treinta y dos puntos
+C 0x8B9C que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8B9F cuadros sin hacer nada, entre 256; negativo, pantalla apagada
+C 0x8BA2 que trozos del edificio estan ya pintados
+C 0x8BA5 lo que ha subido del piso, de 0 a 31 puntos
+C 0x8BA8 la linea de cada bicho
+C 0x8BAB la linea de cada bicho
+C 0x8BAE todo lo de cada piso, uno hacia abajo
+C 0x8BB1 48 bytes
+C 0x8BB3 el azar
+C 0x8BB6 un dibujo de vigas al azar
+C 0x8BB8 vigas de un piso
+C 0x8BC0 las vigas del piso nuevo
+C 0x8BC3 el piso que asoma por arriba
+C 0x8BC6 el piso que asoma por arriba
+C 0x8BC7 el piso que asoma por arriba
+C 0x8BC8 el tejado
+C 0x8BCE el maletin
+C 0x8BD0 el dibujo de cada bicho
+L 0x8BD5 por_encima_del_tejado
+C 0x8BD7 como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8BDC la columna de cada bicho
+C 0x8BE0 las vigas del piso nuevo
+C 0x8BE3 el color de cada bicho
+L 0x8BE9 piso_normal
+C 0x8BE9 en que piso del grupo va
+C 0x8BEC en que piso del grupo va
+C 0x8BED en que piso del grupo va
+C 0x8BEE cada 16 pisos
+C 0x8BF2 que colores tocan
+C 0x8BF5 cambian los colores
+C 0x8BF6 que colores tocan
+C 0x8BF7 ¿justo en una casilla?
+C 0x8BF9 colores del marco
+C 0x8C01 los colores del marcador y del edificio
+C 0x8C04 los colores del marcador y del edificio
+C 0x8C07 colores del marcador
+C 0x8C0C los colores del marcador y del edificio
+C 0x8C11 lo que queda del ruido de aplastar
+C 0x8C15 hacia donde va el tono de aplastar
+C 0x8C18 el nivel, de 0 a 15
+C 0x8C1B el nivel, de 0 a 15
+C 0x8C20 el nivel, de 0 a 15
+C 0x8C21 el nivel, de 0 a 15
+L 0x8C26 uno_al_azar
+C 0x8C26 el azar
+L 0x8C2E mira_que_nivel
+C 0x8C2E el nivel, de 0 a 15
+L 0x8C35 bicho_de_ese_nivel
+L 0x8C36 mira_si_toca_premio
+C 0x8C36 en que piso del grupo va
+C 0x8C39 cada 32 pisos
+C 0x8C3E en que piso del grupo va
+C 0x8C41 el azar
+C 0x8C49 dibujo de cada premio
+C 0x8C4E el dibujo de cada bicho
+L 0x8C51 en_que_columna
+C 0x8C51 el azar
+C 0x8C57 columnas de los premios
+C 0x8C5C la columna de cada bicho
+L 0x8C63 pon_el_bicho
+C 0x8C65 dibujo de cada bicho
+C 0x8C6A el dibujo de cada bicho
+C 0x8C6D el azar
+C 0x8C72 hacia donde va, o el dibujo que tenia
+C 0x8C75 de que lado sale
+C 0x8C79 la columna de cada bicho
+C 0x8C7C como se mueve cada uno
+L 0x8C81 apunta_como_se_mueve
+C 0x8C81 como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8C84 el azar
+C 0x8C89 colores de los bichos
+C 0x8C8F el color de cada bicho
+L 0x8C92 acaba_el_piso
+C 0x8C92 por encima de la pantalla
+C 0x8C94 la linea de cada bicho
+C 0x8C99 lo que le falta
+C 0x8C9C los puntos: los dos ultimos
+C 0x8C9F los puntos: los dos ultimos
+C 0x8CA0 diez puntos
+C 0x8CA2 en decimal
+C 0x8CA3 los puntos: los dos ultimos
+C 0x8CA8 en decimal
+C 0x8CAE en decimal
+C 0x8CB2 que postura tiene
+C 0x8CB7 el ruido de trepar
+L 0x8CC2 azar Dos bytes que se mezclan
+C 0x8CC2 el azar
+C 0x8CC5 el azar
+C 0x8CC6 entre 2
+C 0x8CC8 el azar
+C 0x8CCB entre 2
+C 0x8CCC el azar
+B 0x8CD3 ===== LOS BICHOS =====
+L 0x8CD3 mueve_los_bichos
+C 0x8CD3 lo que falta para mover los bichos
+C 0x8CD6 todavia no
+C 0x8CD8 el nivel, de 0 a 15
+C 0x8CDE velocidad por nivel
+C 0x8CE3 lo que falta para mover los bichos
+L 0x8CE9 otro_de_los_seis_2
+C 0x8CE9 hacia donde va, o el dibujo que tenia
+C 0x8CED hacia donde va, o el dibujo que tenia
+C 0x8CF2 esta aplastado
+L 0x8CF7 segun_su_clase
+C 0x8CFE como se mueven
+C 0x8D06 segun su clase
+L 0x8D09 el_siguiente
+L 0x8D0C quieto El premio
+L 0x8D0D salta_a_HL
+C 0x8D0D a donde salta
+L 0x8D11 va_y_viene Y cada rato se lo piensa
+C 0x8D11 el color de cada bicho
+C 0x8D15 el color de cada bicho
+C 0x8D16 el color de cada bicho
+L 0x8D1B cambia_de_lado
+C 0x8D1B el color de cada bicho
+C 0x8D1F el azar
+L 0x8D28 a_donde_mira
+L 0x8D2D a_donde_mira_p1
+C 0x8D2D la linea de cada bicho
+C 0x8D31 la linea de cada bicho
+C 0x8D32 la linea de cada bicho
+C 0x8D33 en la pared
+L 0x8D36 da_la_vuelta
+C 0x8D36 el color de cada bicho
+L 0x8D3C a_la_derecha
+C 0x8D3C la linea de cada bicho
+C 0x8D40 la linea de cada bicho
+C 0x8D41 la linea de cada bicho
+L 0x8D47 de_pared_a_pared
+C 0x8D47 el color de cada bicho
+C 0x8D4B el color de cada bicho
+L 0x8D52 te_sigue
+C 0x8D52 como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8D56 como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8D58 como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8D5A la columna del escalador
+C 0x8D5D la linea de cada bicho
+C 0x8D61 por que lado estas
+L 0x8D66 revive
+C 0x8D66 como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8D6A como se mueve; con el bit 7, aplastado; con el 6, ha revivido
+C 0x8D6C el color de cada bicho
+C 0x8D70 el color de cada bicho
+C 0x8D72 la columna de cada bicho
+C 0x8D76 la columna de cada bicho
+C 0x8D77 el azar
+C 0x8D7C blanco
+C 0x8D7E el dibujo de cada bicho
+C 0x8D82 el dibujo de cada bicho
+C 0x8D83 hacia donde va, o el dibujo que tenia
+C 0x8D87 hacia donde va, o el dibujo que tenia
+C 0x8D89 y ya no se le puede aplastar
+C 0x8D8D lo que queda del ruido de aplastar
+C 0x8D91 hacia donde va el tono de aplastar
+L 0x8D95 letrero_de_fin
+C 0x8D95 los seis
+C 0x8D98 en la pantalla: linea 10, columna 11
+C 0x8D9E letrero de fin de la partida
+C 0x8DA1 en la pantalla: linea 11, columna 11
+C 0x8DA7 De HL a DE, BC bytes, sin usar la BIOS
+C 0x8DAA en la pantalla: linea 12, columna 11
+L 0x8DAD un_renglon_de_marco
+B 0x8EC4 ===== LO QUE CAE =====
+L 0x8EC4 mueve_lo_que_cae
+C 0x8EC4 80h, ya esta puesto lo que cae
+C 0x8EC7 80h, ya esta puesto lo que cae
+C 0x8ECA la rutina de lo que cae
+L 0x8ECE elige_lo_que_cae Segun el nivel
+C 0x8ECE 80h, ya esta puesto lo que cae
+C 0x8ED1 80h, ya esta puesto lo que cae
+C 0x8ED4 80h, ya esta puesto lo que cae
+C 0x8ED6 el nivel, de 0 a 15
+C 0x8EDE como cae en cada nivel
+C 0x8EE3 la rutina de lo que cae
+C 0x8EE8 la rutina de lo que cae
+C 0x8EED su dibujo
+C 0x8EF0 que cae en cada nivel
+C 0x8EF9 el dibujo 44 de los sprites, en la tabla de 2000h
+C 0x8EFC 32 bytes
+C 0x8EFF De HL a DE, BC bytes, sin usar la BIOS
+C 0x8F07 el dibujo 44 de los sprites, en la tabla de 2800h
+C 0x8F0A 32 bytes
+C 0x8F0D De HL a DE, BC bytes, sin usar la BIOS
+L 0x8F10 cae_el_ladrillo
+C 0x8F10 el nivel, de 0 a 15
+C 0x8F13 en los dos primeros niveles, nada
+C 0x8F16 la linea del ladrillo que cae; E0h, no hay
+C 0x8F19 no hay ninguno
+C 0x8F1D lo que queda de apartarse el ladrillo
+C 0x8F23 lo que queda de apartarse el ladrillo
+C 0x8F26 lo que queda de apartarse el ladrillo
+C 0x8F27 su columna
+C 0x8F2A la columna del escalador
+C 0x8F2D su columna
+C 0x8F30 su columna
+L 0x8F32 se_aparta_a_la_derecha
+L 0x8F34 otro_punto_hacia_abajo
+C 0x8F34 la linea del ladrillo que cae; E0h, no hay
+C 0x8F37 la linea del ladrillo que cae; E0h, no hay
+C 0x8F38 el tono del ladrillo que cae
+C 0x8F3B el tono del ladrillo que cae
+C 0x8F3E el tono del ladrillo que cae
+C 0x8F3F el tono del ladrillo que cae
+C 0x8F40 entre 8
+C 0x8F46 el tono de la voz B, entre dieciseis
+C 0x8F49 el tono de la voz B, entre dieciseis
+L 0x8F4E cuanto_falta_para_otro
+C 0x8F4E el piso que asoma por arriba
+C 0x8F51 arriba del todo, ninguno
+C 0x8F54 lo que falta para otro ladrillo
+C 0x8F57 lo que falta para otro ladrillo
+C 0x8F59 el nivel, de 0 a 15
+C 0x8F5C cuanto mas nivel, mas a menudo
+C 0x8F60 lo que falta para otro ladrillo
+L 0x8F6E solo_si_esta_quieto
+C 0x8F6E que hace: bit 0 cae, 4 encoge las piernas, 5 izquierda, 6 derecha, 7 trepa
+C 0x8F71 moviendose o cayendo
+C 0x8F73 Justo encima de el
+L 0x8F77 sale_uno Justo encima de el
+C 0x8F77 la columna del escalador
+C 0x8F7A su columna
+C 0x8F7F el tono del ladrillo que cae
+C 0x8F83 la linea del ladrillo que cae; E0h, no hay
+C 0x8F86 el azar
+C 0x8F8E colores de los bichos
+C 0x8F93 su color
+B 0x9E58 ===== EL TITULO =====
+L 0x9E58 prepara_el_video_del_titulo
+C 0x9E62 registro 0 del chip de video
+C 0x9E68 pantalla apagada
+C 0x9E6E registro 2 del chip de video
+C 0x9E7A registro 4 del chip de video
+C 0x9E86 registro 6 del chip de video
+C 0x9E8C registro 7 del chip de video
+L 0x9E92 otros_seis_caracteres
+C 0x9E9B un renglon de la pantalla
+L 0x9EA6 espera_el_asterisco O a que pase un rato
+L 0x9EA8 otra_ronda
+L 0x9EAB mira_una_tecla
+L 0x9EB5 es_el_asterisco
+C 0x9EBA una espera mas
+L 0x9EC2 inicio
+C 0x9EC2 Los tres sonidos a cero
+C 0x9EC5 el mapa, 72 por 78
+C 0x9ED0 1023 bytes
+L 0x9ED8 titulo
+C 0x9EDB dibujos del titulo
+C 0x9EE7 colores del titulo
+C 0x9EF3 el puerto de ordenes del chip de video
+L 0x9EF9 las_cuatro_franjas
+C 0x9F0D el puerto de ordenes del chip de video
+C 0x9F19 caracteres del logotipo
+L 0x9F21 otra_linea_del_logotipo
+C 0x9F22 del elefante
+C 0x9F28 letreros del titulo
+C 0x9F31 letra a letra
+C 0x9F3D letra a letra
+C 0x9F49 letra a letra
+C 0x9F55 letra a letra
+C 0x9F61 letra a letra
+C 0x9F6D letra a letra
+C 0x9F76 O a que pase un rato
+C 0x9F79 pantalla apagada
+L 0x9F80 escribe_con_sus_letras
+C 0x9F83 el mapa, 72 por 78
+L 0x9F86 otra_letra
+C 0x9F87 el espacio se queda igual
+L 0x9F93 es_una_cifra
+L 0x9F95 ponla
+C 0x9F9C el mapa, 72 por 78
+L 0x9FA2 otra_pantalla_sin_usar Una version vieja de la pantalla del titulo. No la llama nadie
+C 0x9FA5 el puerto de ordenes del chip de video
+C 0x9FA8 el puerto de datos del chip de video
+C 0x9FAE el puerto de ordenes del chip de video
+C 0x9FB0 31 bytes
+C 0x9FB2 el puerto de ordenes del chip de video
+C 0x9FC4 O a que pase un rato
+C 0x9FC7 pantalla apagada
+B 0x9FCE ===== UNA VUELTA DEL JUEGO =====
+L 0x9FCE interrupcion Solo apunta el estado del chip y que ha pasado un cuadro
+C 0x9FCE el estado del chip de video
+C 0x9FD1 cuadros que han pasado
+C 0x9FD4 cuadros que han pasado
+L 0x9FD6 vuelta
+C 0x9FD6 las dos palancas y el teclado
+C 0x9FD9 Segun el nivel
+C 0x9FDC Dos bytes que se mezclan
+C 0x9FDF cuadros que han pasado
+L 0x9FE2 espera_al_cuadro
+C 0x9FE2 cuadros que han pasado
+C 0x9FE6 cuadros que han pasado
+C 0x9FE8 Cambia de juego de letras: cada uno esta dibujado un punto mas abajo
+C 0x9FEB y mueve las piernas
+C 0x9FEE los 23
+C 0x9FF1 pueden haber cambiado
+C 0x9FF4 lo que queda de la musiquilla de una vida o del final
+C 0x9FF7 lo que queda de la musiquilla de una vida o del final
+C 0x9FFB lo que queda de la musiquilla de una vida o del final
+C 0x9FFC el color de la musiquilla
+C 0x9FFF el color de la musiquilla
+C 0xA000 por dieciseis: el volumen
+C 0xA002 por ocho: de caracteres a puntos
+C 0xA008 su volumen
+C 0xA013 colores de los bichos
+C 0xA021 y acaba la vuelta
+L 0xA024 mira_INTRO
+C 0xA024 los mandos: la tecla y el boton
+C 0xA02D las vidas
+C 0xA030 cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+C 0xA036 las vidas
+C 0xA038 117 bytes
+C 0xA03A la musica de empezar
+C 0xA03C lo que queda de la musica de llegar o de empezar
+C 0xA03F el nivel elegido
+C 0xA042 el nivel, de 0 a 15
+C 0xA047 las vidas
+C 0xA04C el piso que asoma por arriba
+C 0xA051 lo que falta para mover los bichos
+L 0xA056 mira_SELECT
+C 0xA056 80h, ya ha pulsado SELECT
+C 0xA059 80h, ya ha pulsado SELECT
+C 0xA05D los mandos: la tecla y el boton
+L 0xA06A acaba_de_pulsar_SELECT
+C 0xA06A los mandos: la tecla y el boton
+C 0xA077 cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+C 0xA07A el nivel elegido
+C 0xA07D el nivel elegido
+C 0xA07E el nivel elegido
+C 0xA07F solo se puede elegir hasta el septimo
+L 0xA084 apunta_el_nivel
+C 0xA084 el nivel elegido
+C 0xA085 el nivel, de 0 a 15
+L 0xA088 empieza_otra_vida
+C 0xA088 que trozos del edificio estan ya pintados
+C 0xA08B que fila del edificio se pinta
+C 0xA091 que trozos del edificio estan ya pintados
+C 0xA093 105 bytes
+L 0xA095 a_jugar
+C 0xA095 Sin bichos, y el escalador en medio
+C 0xA098 pantalla encendida
+C 0xA09E Los tres sonidos a cero
+C 0xA0A1 y acaba la vuelta
+L 0xA0A4 se_esta_jugando
+C 0xA0A4 Una fila nueva cada ocho puntos
+C 0xA0A7 cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+C 0xA0AA cero, jugando; 1, la demostracion; FFh y bajando, se acabo
+L 0xA0B1 una_partida
+C 0xA0B1 ESC
+C 0xA0B4 cuenta cuadros
+C 0xA0BC ruido de fondo
+C 0xA0C1 el tono de la voz B, entre dieciseis
+C 0xA0C4 el tono de la voz B, entre dieciseis
+C 0xA0C6 flojo
+C 0xA0C8 choques y movimientos
+C 0xA0CB los seis
+C 0xA0CE por la direccion de C174
+C 0xA0D1 lo que queda del ruido del gesto
+C 0xA0D4 lo que queda del ruido del gesto
+C 0xA0D9 lo que queda del ruido del gesto
+C 0xA0DC tonos del gesto
+C 0xA0E1 el tono de la voz A, entre dieciseis
+C 0xA0E4 el tono de la voz A, entre dieciseis
+L 0xA0E8 ruido_de_aplastar
+C 0xA0E8 lo que queda del ruido de aplastar
+C 0xA0EB lo que queda del ruido de aplastar
+C 0xA0EF hacia donde va el tono de aplastar
+C 0xA0F2 lo que queda del ruido de aplastar
+C 0xA0F3 lo que queda del ruido de aplastar
+C 0xA0F6 el tono de la voz B, entre dieciseis
+C 0xA103 su volumen
+L 0xA121 con_musica
+C 0xA121 la de empezar, o la de llegar
+L 0xA124 fin_de_la_vuelta
+C 0xA124 cuadros sin hacer nada, entre 256; negativo, pantalla apagada
+C 0xA127 lleva mucho rato sin hacer nada
+C 0xA12B pantalla apagada
+C 0xA131 Los tres sonidos a cero
+L 0xA136 pantalla_encendida
+C 0xA136 pantalla encendida
+C 0xA13C los que se hayan pedido
+L 0xA13F coloca_y_pinta
+C 0xA13F Cuatro sprites, uno por color
+C 0xA142 sus cuatro dibujos
+C 0xA145 con su dibujo y color
+C 0xA148 puntos, vidas y nivel
+L 0xA14E musica_de_una_voz
+C 0xA14E lo que queda de la musica de llegar o de empezar
+C 0xA151 lo que queda de la musica de llegar o de empezar
+C 0xA154 lo que queda de la musica de llegar o de empezar
+C 0xA155 ocho cuadros por nota
+C 0xA15E musica de empezar y de llegar
+C 0xA163 el tono de la voz B, entre dieciseis
+C 0xA169 el tono de la voz B, entre dieciseis
+C 0xA172 y las letras cambian de color
+C 0xA174 los bits altos, abajo
+L 0xA180 pon_el_volumen
+L 0xA183 toca_los_sonidos
+C 0xA183 el tono de la voz A, entre dieciseis
+C 0xA186 el tono de la voz A, entre dieciseis
+C 0xA187 tono de doce bits
+C 0xA18A tono de la voz A, parte fina
+C 0xA18F tono de la voz A, parte gruesa
+C 0xA196 entre 16
+C 0xA19F volumen de la voz A
+C 0xA1A6 tono de doce bits
+C 0xA1A9 tono de la voz B, parte fina
+C 0xA1AF tono de la voz B, parte gruesa
+C 0xA1B6 entre 16
+C 0xA1BF volumen de la voz B
+C 0xA1C9 periodo del ruido
+C 0xA1D0 entre 16
+C 0xA1DE la voz C, ruido
+L 0xA1E2 sin_ruido
+C 0xA1E2 que voces suenan, y cual lleva ruido
+C 0xA1E4 solo tonos
+L 0xA1E6 manda_el_de_la_voz_C
+C 0xA1EB volumen de la voz C
+C 0xA1F0 Los tres sonidos a cero
