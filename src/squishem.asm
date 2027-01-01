@@ -664,7 +664,7 @@ pon_la_viga:
 	ret			;84c8
 sube_el_edificio:		; Cambia de juego de letras: cada uno esta dibujado un punto mas abajo
 	ld a,(0c18eh)		;84c9   ; lo que ha subido del piso, de 0 a 31 puntos
-	and 007h		;84cc   ; ¿justo en una casilla?
+	and 007h		;84cc   ; de 0 a 7
 	ld b,a			;84ce
 	ld c,004h		;84cf   ; registro 4: donde estan los dibujos
 	call 00047h		;84d1   ; BIOS WRTVDP - Writes data in the VDP-register
@@ -1635,7 +1635,7 @@ piso_normal:
 	ld hl,0c17dh		;8bf2   ; que colores tocan
 	inc (hl)			;8bf5   ; cambian los colores
 	ld a,(hl)			;8bf6   ; que colores tocan
-	and 007h		;8bf7   ; ¿justo en una casilla?
+	and 007h		;8bf7   ; de 0 a 7
 	ld hl,09191h		;8bf9   ; colores del marco
 	ld c,a			;8bfc
 	ld b,000h		;8bfd
